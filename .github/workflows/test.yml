@@ -10,10 +10,31 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: [22, 24, 26]
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
       - run: npm test
+  packages:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - run: npm test
+      - name: Build and verify both archives
+        shell: pwsh
+        run: ./tools/test-packages.ps1
+      - name: Validate the Firefox archive with Mozilla
+        shell: pwsh
+        run: |
+          $version = (Get-Content manifest.firefox.json -Raw | ConvertFrom-Json).version
+          Expand-Archive "dist/filtres-personnels-dealabs-firefox-v$version.zip" dist/firefox-validation
+          npx --yes web-ext@10.8.0 lint --source-dir dist/firefox-validation --warnings-as-errors

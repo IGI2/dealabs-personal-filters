@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-Dernière mise à jour : 16 octobre 2026.
+Dernière mise à jour : 5 novembre 2026.
 
 ## Données traitées
 
@@ -14,7 +14,7 @@ Le projet ne possède aucun serveur, compte utilisateur, outil d’analyse, publ
 
 Lorsque la page `/tous` est ouverte, l’extension déclenche le mécanisme natif de Dealabs pour précharger jusqu’aux pages 1 à 10. Ces requêtes sont adressées uniquement à Dealabs et restent soumises à sa propre politique de confidentialité.
 
-L’extension consulte au maximum toutes les six heures l’API publique de GitHub pour connaître la dernière release du projet. Cette requête est envoyée sans identifiants et ne contient ni critère, ni donnée issue de Dealabs. La version obtenue et l’heure de vérification sont conservées dans le stockage local du navigateur.
+L’extension consulte l’API publique de GitHub pour connaître la dernière release du projet, avec un cache de six heures après une réponse valide et un délai de quinze minutes avant une nouvelle tentative en cas d’échec. Cette requête est envoyée sans identifiants et ne contient ni critère, ni donnée issue de Dealabs. La version obtenue et les heures de vérification et d’échec éventuel sont conservées dans le stockage local du navigateur.
 
 ## Suppression
 

@@ -1,13 +1,13 @@
 {
   "name": "filtres-personnels-dealabs",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": true,
   "description": "Extension WebExtensions non officielle pour filtrer localement tous les deals.",
   "scripts": {
-    "test": "node --check filters.js && node --check content.js && node --check tools/check-manifests.js && node tools/check-manifests.js && node --test filters.test.js"
+    "test": "node --check filters.js && node --check updates.js && node --check panel.js && node --check content.js && node tools/check-manifests.js && node --test filters.test.js updates.test.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "license": "MIT"
 }

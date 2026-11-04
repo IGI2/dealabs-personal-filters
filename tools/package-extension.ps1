@@ -3,7 +3,9 @@ param([string]$ProjectRoot = (Split-Path -Parent $PSScriptRoot))
 $ErrorActionPreference = 'Stop'
 
 $manifestPath = Join-Path $ProjectRoot 'manifest.json'
-$manifest = Get-Content -Raw -LiteralPath $manifestPath | ConvertFrom-Json
+$manifest = Get-Content -Raw -Encoding UTF8 -LiteralPath $manifestPath | ConvertFrom-Json
+$firefoxManifest = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $ProjectRoot 'manifest.firefox.json') | ConvertFrom-Json
+if ($manifest.version -ne $firefoxManifest.version) { throw 'Versions des manifestes incoherentes' }
 $version = $manifest.version
 if ($version -notmatch '^\d+\.\d+\.\d+$') {
     throw "Version de manifeste invalide : $version"
@@ -26,6 +28,8 @@ function New-ExtensionArchive([string]$ArchivePath, [string]$ManifestSource) {
     $files = [ordered]@{
         'manifest.json' = $ManifestSource
         'filters.js' = 'filters.js'
+        'updates.js' = 'updates.js'
+        'panel.js' = 'panel.js'
         'content.js' = 'content.js'
         'LICENSE' = 'LICENSE'
         'icons/icon16.png' = 'icons/icon16.png'

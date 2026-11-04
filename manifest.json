@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Filtres personnels pour Dealabs",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Extension non officielle pour filtrer localement tous les deals par titre et boutique.",
   "minimum_chrome_version": "105",
   "icons": {
@@ -10,14 +10,27 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"],
-  "host_permissions": ["https://api.github.com/*"],
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*"
+  ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none'"
   },
-  "content_scripts": [{
-    "matches": ["https://www.dealabs.com/tous"],
-    "js": ["filters.js", "content.js"],
-    "run_at": "document_idle"
-  }]
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.dealabs.com/tous"
+      ],
+      "js": [
+        "filters.js",
+        "updates.js",
+        "panel.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
 }

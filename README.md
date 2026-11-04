@@ -68,14 +68,14 @@ Chaque groupe est limité à 200 critères pour préserver les performances et l
 L’extension ne contient aucune télémétrie, publicité ou dépendance distante. Elle demande uniquement :
 
 - l’accès à `https://www.dealabs.com/tous*`, afin de lire et masquer les cartes affichées ;
-- l’accès à `https://api.github.com/*`, afin de vérifier au maximum toutes les six heures la dernière version publiée ;
+- l’accès à `https://api.github.com/*`, afin de vérifier la dernière version publiée (cache de six heures, nouvelle tentative après quinze minutes en cas d’échec) ;
 - la permission `storage`, afin d’enregistrer les critères dans le profil local du navigateur.
 
 Elle ne lit pas les identifiants, cookies ou données du compte. La requête GitHub est envoyée sans identifiants et ne contient aucun critère. Le préchargement demande séquentiellement jusqu’à neuf pages supplémentaires par l’intermédiaire du mécanisme de pagination de Dealabs. Consultez [PRIVACY.md](PRIVACY.md) pour la politique complète.
 
 ## Développement et vérification
 
-Le projet ne nécessite aucune installation de dépendance. Node.js 18 ou ultérieur suffit pour exécuter :
+Le projet ne nécessite aucune installation de dépendance. Node.js 22 ou ultérieur (version LTS maintenue recommandée) suffit pour exécuter :
 
 ```console
 npm test
@@ -89,7 +89,15 @@ powershell -ExecutionPolicy Bypass -File .\tools\package-extension.ps1
 
 Le script produit un ZIP Chromium et un ZIP Firefox. Ils contiennent uniquement les fichiers exécutés par l’extension, les icônes et la licence. Le manifeste propre à chaque navigateur se trouve sous le nom `manifest.json` à la racine de son archive.
 
-La logique métier est dans `filters.js`. L’intégration avec Dealabs et l’interface sont dans `content.js`. Les sélecteurs reposent sur le HTML de Dealabs et peuvent nécessiter une adaptation si le site évolue.
+Les tests couvrent Node 22, 24 et 26 dans GitHub Actions. La CI construit les deux archives, compare leurs fichiers aux sources et valide le package Firefox avec `web-ext` 10.8.0.
+
+Pour vérifier les archives localement :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tools\test-packages.ps1
+```
+
+La logique métier est dans `filters.js`. Le panneau est construit avec les API DOM dans `panel.js`, et la vérification des releases est isolée dans `updates.js`. L’intégration avec Dealabs est dans `content.js`. Les sélecteurs reposent sur le HTML de Dealabs et peuvent nécessiter une adaptation si le site évolue.
 
 Les contributions sont décrites dans [CONTRIBUTING.md](CONTRIBUTING.md). Les failles de sécurité doivent être signalées selon [SECURITY.md](SECURITY.md), sans créer de ticket public.
 

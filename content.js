@@ -3,9 +3,7 @@
   const F = globalThis.DealabsFilters;
   const extensionApi = globalThis.browser || globalThis.chrome;
   const KEY = 'personalFiltersV1';
-  const UPDATE_KEY = 'releaseCheckV1';
-  const RELEASE_API = 'https://api.github.com/repos/Kiro20/dealabs-personal-filters/releases/latest';
-  const UPDATE_CACHE_MS = 6 * 60 * 60 * 1000;
+  const getLatestRelease = globalThis.DealabsUpdates.createChecker({ storage: extensionApi.storage.local });
   const HIDDEN = 'data-dl-personal-hidden';
   const metadata = new WeakMap();
   let applied = F.defaults(), draft = F.defaults(), host, shadow, timer, lastUrl = '', minimized = false;
@@ -133,37 +131,9 @@
     shadow.querySelector('#update-version').textContent = update.version;
   }
   async function checkForUpdate() {
-    try {
-      const cached = (await extensionApi.storage.local.get(UPDATE_KEY))[UPDATE_KEY];
-      if (cached && Number.isFinite(cached.checkedAt) && Date.now() - cached.checkedAt < UPDATE_CACHE_MS) {
-        showUpdate(cached.release);
-        return;
-      }
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 6000);
-      let response;
-      try {
-        response = await fetch(RELEASE_API, {
-          headers: { Accept: 'application/vnd.github+json' },
-          signal: controller.signal,
-          credentials: 'omit'
-        });
-      } finally {
-        clearTimeout(timeout);
-      }
-      if (!response.ok) return;
-      const data = await response.json();
-      const release = {
-        tag_name: data.tag_name,
-        html_url: data.html_url,
-        draft: data.draft,
-        prerelease: data.prerelease
-      };
-      await extensionApi.storage.local.set({ [UPDATE_KEY]: { checkedAt: Date.now(), release } });
-      showUpdate(release);
-    } catch (error) {
-      console.debug('Dealabs filters: update check unavailable', error);
-    }
+    const target = shadow;
+    const release = await getLatestRelease();
+    if (target === shadow && host?.isConnected && isListing()) showUpdate(release);
   }
   function dirty() { shadow.querySelector('#status').textContent = 'Modifications en attente — clique sur Appliquer.'; }
   function renderRules() {
@@ -193,8 +163,8 @@
   function mount() {
     host = document.createElement('div'); host.id = 'dealabs-personal-filters';
     shadow = host.attachShadow({ mode: 'open' });
-    // This template contains extension-owned constants only. User rules are rendered with textContent below.
-    shadow.innerHTML = `<style>
+    const panelStyle = document.createElement('style');
+    panelStyle.textContent = `
       :host { all: initial; position: fixed; right: 18px; top: 108px; z-index: 2147483646; color-scheme: dark; --accent: #02a5b5; --surface: #202324; --surface-2: #282c2e; --line: #3b4144; --text: #f4f6f6; --muted: #9ba7aa; color: var(--text); }
       *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; }
       .panel { font-size: 14px; line-height: 1.4; }
@@ -224,12 +194,8 @@
       .meta { margin-top: 11px; padding: 9px 10px; background: #191c1d; border-radius: 8px; } p { margin: 0; font-size: 12px; color: var(--muted); } #status { color: #c1c9cb; } #count, #preload { margin-top: 4px; color: #6fd7df; font-weight: 650; } #diagnostic { margin-top: 5px; color: #e3ad67; }
       @media (max-width: 700px) { :host { right: 8px; top: 72px; } .panel { width: min(332px, calc(100vw - 16px)); } }
       @media (prefers-reduced-motion: reduce) { button { transition: none; } }
-    </style><section class="panel" aria-label="Filtres personnels Dealabs"><header><div class="heading"><svg class="brand-icon" viewBox="0 0 512 512" aria-hidden="true"><rect x="24" y="24" width="464" height="464" rx="112" fill="#202425" stroke="#3b4548" stroke-width="16"/><path d="M112 128h288L292 260v112l-72 36V260L112 128Z" fill="#08a9b8"/><circle cx="382" cy="136" r="38" fill="#ff6470" stroke="#202425" stroke-width="14"/></svg><h2>Filtres</h2><span id="rule-count" title="Règles actives"></span></div><button id="collapse" type="button" aria-expanded="true" aria-label="Réduire les filtres">−</button></header><div class="body">
-    <label class="master"><input id="enabled" type="checkbox">Activer le filtrage</label>
-    ${[['titleExclude','Titres à exclure','terrasse'],['titleInclude','Titres à inclure','ordinateur'],['shopExclude','Boutiques à exclure','Fnac'],['shopInclude','Boutiques à inclure','Carrefour']].map(([key,label,placeholder]) => `<fieldset><legend>${label}</legend><form data-group="${key}"><input type="text" maxlength="200" aria-label="${label}" placeholder="Ex. ${placeholder}" required><button type="submit" aria-label="Ajouter : ${label}">+</button></form><div id="${key}-list"></div></fieldset>`).join('')}
-    <div class="actions"><button id="apply" class="primary" type="button">Appliquer</button><button id="reset" type="button">Réinitialiser</button></div>
-    <div class="meta"><p id="status" role="status" aria-live="polite">Filtres mémorisés sur ce navigateur.</p><p id="count" aria-live="polite"></p><p id="preload" aria-live="polite">Préchargement en attente…</p><p id="diagnostic"></p></div>
-    </div></section>`;
+    `;
+    shadow.append(panelStyle, globalThis.DealabsPanel.createPanel(document));
     document.documentElement.append(host);
     const updateBanner = document.createElement('a');
     updateBanner.id = 'update-banner';

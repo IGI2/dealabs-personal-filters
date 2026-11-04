@@ -1,12 +1,12 @@
 # Audit de sécurité avant publication
 
-Date : 16 octobre 2026
+Date : 5 novembre 2026
 
-Version auditée : 1.5.0
+Version auditée : 1.5.1
 
 ## Périmètre
 
-Audit statique des manifestes Chromium et Firefox, de `filters.js` et de `content.js`, complété par les tests de la logique de filtrage. L’intégration visuelle et le comportement réel de Dealabs doivent encore être validés manuellement après rechargement de la version 1.5.0.
+Audit statique des manifestes Chromium et Firefox, de `filters.js`, `updates.js`, `panel.js` et `content.js`, complété par les tests de filtrage et de vérification des releases ainsi que la vérification du contenu des deux archives. Le package Firefox passe le validateur Mozilla sans erreur ni avertissement. Le comportement réel de Dealabs doit encore être validé manuellement après rechargement de la version 1.5.1.
 
 ## Résultat
 
@@ -25,7 +25,8 @@ Aucune vulnérabilité critique ou élevée identifiée dans le périmètre audi
 - absence de `eval`, de constructeur de fonction et de code distant ;
 - saisies limitées à 200 caractères et 200 critères par groupe ;
 - critères dédupliqués et normalisés lors de la lecture du stockage ;
-- texte saisi injecté avec `textContent`, sans interprétation HTML ;
+- panneau construit avec les API DOM et texte saisi injecté avec `textContent`, sans interprétation HTML ;
+- vérification GitHub limitée à six secondes, corps JSON compris, avec délai de quinze minutes après échec ;
 - endpoint de pagination accepté uniquement s’il conserve l’origine Dealabs, la route `/tous` et une page numérique plafonnée à 10 ;
 - préchargement séquentiel, limité à neuf pages supplémentaires.
 

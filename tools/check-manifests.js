@@ -8,7 +8,7 @@ for (const manifest of [chromium, firefox]) {
   assert.deepEqual(manifest.permissions, ['storage']);
   assert.deepEqual(manifest.host_permissions, ['https://api.github.com/*']);
   assert.deepEqual(manifest.content_scripts[0].matches, ['https://www.dealabs.com/tous']);
-  assert.deepEqual(manifest.content_scripts[0].js, ['filters.js', 'content.js']);
+  assert.deepEqual(manifest.content_scripts[0].js, ['filters.js', 'updates.js', 'panel.js', 'content.js']);
 }
 
 assert.equal(chromium.version, firefox.version);
