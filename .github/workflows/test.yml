@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: 26
       - run: npm test
-      - name: Build and verify both archives
+      - name: Build and verify all archives
         shell: pwsh
         run: ./tools/test-packages.ps1
       - name: Validate the Firefox archive with Mozilla

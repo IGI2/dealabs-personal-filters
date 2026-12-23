@@ -6,9 +6,9 @@ $ErrorActionPreference = 'Stop'
 $version = (Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $ProjectRoot 'manifest.json') | ConvertFrom-Json).version
 $common = @('filters.js', 'updates.js', 'panel.js', 'content.js', 'LICENSE',
     'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png')
-foreach ($target in @('chromium', 'firefox')) {
-    $suffix = if ($target -eq 'firefox') { '-firefox' } else { '' }
-    $manifestSource = if ($target -eq 'firefox') { 'manifest.firefox.json' } else { 'manifest.json' }
+foreach ($target in @('chromium', 'firefox', 'safari')) {
+    $suffix = if ($target -eq 'chromium') { '' } else { "-$target" }
+    $manifestSource = if ($target -eq 'chromium') { 'manifest.json' } else { "manifest.$target.json" }
     $archivePath = Join-Path $ProjectRoot "dist/filtres-personnels-dealabs$suffix-v$version.zip"
     $archive = [System.IO.Compression.ZipFile]::OpenRead($archivePath)
     try {

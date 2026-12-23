@@ -2,7 +2,7 @@
 
 <img src="assets/icon.svg" width="96" height="96" alt="Logo de l’extension : entonnoir turquoise sur fond anthracite">
 
-Extension WebExtensions non officielle pour Firefox, Brave, Chrome et les navigateurs Chromium. Elle ajoute des filtres d’inclusion et d’exclusion à la page Tous les deals de Dealabs.
+Extension WebExtensions non officielle pour Firefox, Safari sur macOS, Brave, Chrome et les navigateurs Chromium. Elle ajoute des filtres d’inclusion et d’exclusion à la page Tous les deals de Dealabs.
 
 > Ce projet indépendant n’est ni affilié, ni approuvé, ni maintenu par Dealabs ou Pepper. « Dealabs » est une marque de son propriétaire respectif.
 
@@ -38,6 +38,19 @@ Le package Firefox est préparé séparément dans chaque release. Pour un test 
 4. Sélectionner l’archive ZIP ou son fichier `manifest.json` après extraction.
 
 Firefox supprime les modules temporaires à sa fermeture. Une installation permanente dans Firefox stable nécessite une version signée par Mozilla Add-ons.
+
+### Safari sur macOS (expérimental)
+
+Installation temporaire, sans Xcode ni compte développeur Apple :
+
+1. Télécharger l’archive `filtres-personnels-dealabs-safari-vX.Y.Z.zip` de la dernière release.
+2. Dans **Safari → Réglages → Avancé**, activer **Afficher les fonctionnalités pour les développeurs web**.
+3. Dans **Réglages → Développeur**, cliquer sur **Ajouter une extension temporaire…** et sélectionner l’archive ZIP ou le dossier extrait.
+4. Dans **Réglages → Extensions**, activer l’extension.
+5. Ouvrir `https://www.dealabs.com/tous`, cliquer sur l’icône de l’extension dans la barre d’outils et autoriser l’accès à `dealabs.com`.
+6. Recharger l’onglet.
+
+Safari supprime les extensions temporaires à sa fermeture ou après 24 heures. Une installation permanente nécessite une version signée, distribuée par exemple sur l’App Store.
 
 ### Depuis le code source
 
@@ -87,9 +100,9 @@ Sous Windows, l’archive distribuable est générée avec :
 powershell -ExecutionPolicy Bypass -File .\tools\package-extension.ps1
 ```
 
-Le script produit un ZIP Chromium et un ZIP Firefox. Ils contiennent uniquement les fichiers exécutés par l’extension, les icônes et la licence. Le manifeste propre à chaque navigateur se trouve sous le nom `manifest.json` à la racine de son archive.
+Le script produit un ZIP Chromium, un ZIP Firefox et un ZIP Safari. Ils contiennent uniquement les fichiers exécutés par l’extension, les icônes et la licence. Le manifeste propre à chaque navigateur se trouve sous le nom `manifest.json` à la racine de son archive.
 
-Les tests couvrent Node 22, 24 et 26 dans GitHub Actions. La CI construit les deux archives, compare leurs fichiers aux sources et valide le package Firefox avec `web-ext` 10.8.0.
+Les tests couvrent Node 22, 24 et 26 dans GitHub Actions. La CI construit les trois archives, compare leurs fichiers aux sources et valide le package Firefox avec `web-ext` 10.8.0.
 
 Pour vérifier les archives localement :
 
@@ -103,7 +116,7 @@ Les contributions sont décrites dans [CONTRIBUTING.md](CONTRIBUTING.md). Les fa
 
 ## Limites
 
-- Compatibilité ciblée : Firefox 142 ou ultérieur, Brave et navigateurs Chromium récents.
+- Compatibilité ciblée : Firefox 142 ou ultérieur, Safari 16.4 ou ultérieur sur macOS (expérimental), Brave et navigateurs Chromium récents.
 - L’extension intervient uniquement sur `/tous`.
 - Le préchargement dépend du mécanisme interne de pagination de Dealabs et peut cesser de fonctionner après une modification du site.
 - L’utilisateur reste responsable du respect des conditions d’utilisation de Dealabs.

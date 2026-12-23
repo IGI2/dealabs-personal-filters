@@ -6,7 +6,7 @@ Les corrections ciblées et documentées sont bienvenues.
 2. Limitez chaque proposition à un changement cohérent.
 3. Ajoutez ou adaptez les tests de `filters.test.js` pour toute modification de la logique.
 4. Exécutez `npm test`.
-5. Vérifiez manuellement l’extension dans Firefox et dans Brave ou Chrome sur `/tous`, avec et sans critères actifs.
+5. Vérifiez manuellement l’extension dans Firefox et dans Brave ou Chrome sur `/tous`, avec et sans critères actifs. Si vous avez un Mac, vérifiez aussi Safari.
 
 N’ajoutez pas de dépendance, de permission, de télémétrie ou de requête vers un tiers sans justification explicite dans la proposition. Ne joignez jamais de cookies, jetons, identifiants ou captures contenant des données personnelles.
 
