@@ -167,7 +167,7 @@
     panelStyle.textContent = `
       :host { all: initial; position: fixed; right: 18px; top: 108px; z-index: 2147483646; color-scheme: dark; --accent: #02a5b5; --surface: #202324; --surface-2: #282c2e; --line: #3b4144; --text: #f4f6f6; --muted: #9ba7aa; color: var(--text); }
       *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif !important; }
-      .panel { font-size: 14px; line-height: 1.4; }
+      .panel { color: var(--text); font-size: 14px; line-height: 1.4; }
       .panel { width: min(332px, calc(100vw - 28px)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 14px 42px rgba(0,0,0,.48); overflow: hidden; }
       #update-banner { display: block; padding: 9px 14px; background: #123d42; border-bottom: 1px solid #28636a; color: #bdf6fa; font-size: 12px; font-weight: 650; text-align: center; text-decoration: none; }
       #update-banner:hover { background: #184a50; color: #fff; } #update-banner[hidden] { display: none; }
