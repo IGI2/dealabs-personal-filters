@@ -182,7 +182,7 @@
       label { display: flex; align-items: center; gap: 8px; } input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); flex-shrink: 0; }
       fieldset { border: 0; padding: 0; margin: 15px 0 0; min-width: 0; } legend { padding: 0; margin-bottom: 7px; color: #dce1e2; font-size: 13px; font-weight: 700; }
       form { display: flex; gap: 6px; } input[type=text] { width: 100%; min-width: 0; height: 37px; padding: 0 11px; color: var(--text); background: #17191a; border: 1px solid #454b4e; border-radius: 8px; }
-      input[type=text]::placeholder { color: #778184; } form button { width: 38px; flex: 0 0 38px; padding: 0; color: #6cdae3; font-size: 20px; }
+      input[type=text]::placeholder { color: #838d90; } form button { width: 38px; flex: 0 0 38px; padding: 0; color: #6cdae3; font-size: 20px; }
       .rule { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 25px; margin-top: 3px; padding: 2px 3px 2px 6px; background: #191c1d; border: 1px solid #34393b; border-radius: 6px; }
       .rule label, .rule label span { min-width: 0; overflow-wrap: anywhere; font-size: 11.5px; line-height: 1.2; color: #7f8a8d !important; }
       .rule input[type=checkbox] { width: 13px; height: 13px; }
